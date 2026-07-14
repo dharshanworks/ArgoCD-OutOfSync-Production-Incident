@@ -1,0 +1,28 @@
+# ArgoCD Application for payment-service
+# Auto-sync enabled, self-heal DISABLED to allow OutOfSync simulation
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: payment-service
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: payment-service
+    app.kubernetes.io/managed-by: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/JustusFaby/exercise3-gitops.git
+    targetRevision: main
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: payment
+  syncPolicy:
+    automated:
+      prune: true
+      # Self-heal is intentionally DISABLED
+      # This allows manual kubectl changes to cause OutOfSync
+      # In production, self-heal should be ENABLED
+      selfHeal: false
+    syncOptions:
+      - CreateNamespace=true

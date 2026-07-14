@@ -1,0 +1,8 @@
+# Kubernetes Namespace for the payment service
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: payment
+  labels:
+    app.kubernetes.io/part-of: payment-service
+    app.kubernetes.io/managed-by: argocd
