@@ -89,6 +89,3 @@ To remove all resources created during this exercise, run the generated cleanup 
 ```powershell
 .\cleanup.ps1
 ```
-
-## Demo Video
-[👉 Demo Video 👈](https://drive.google.com/file/d/1wjhUzt0kgF-hN-aT-W7Wsxm0fC6EG7-T/view?usp=sharing)
